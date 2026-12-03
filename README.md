@@ -36,9 +36,9 @@ brew install ffmpeg tesseract tesseract-lang
 Then the tool itself:
 
 ```bash
-pipx install git+https://github.com/OWNER/vid2md
+pipx install git+https://github.com/samvanderhagen/vid2md
 # optional local transcription when a video has no captions:
-pipx install "vid2md[whisper] @ git+https://github.com/OWNER/vid2md"
+pipx install "vid2md[whisper] @ git+https://github.com/samvanderhagen/vid2md"
 ```
 
 ## Use
@@ -64,7 +64,7 @@ vid2md lecture.mp4 --frames -o lecture.md                   # local file
 As a plugin (skill that teaches Claude to use vid2md + the MCP server):
 
 ```
-/plugin marketplace add OWNER/vid2md
+/plugin marketplace add samvanderhagen/vid2md
 /plugin install vid2md@vid2md
 ```
 
