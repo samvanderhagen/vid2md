@@ -1,0 +1,10 @@
+{
+  "name": "vid2md",
+  "version": "0.1.0",
+  "description": "Turn videos into compact Markdown (captions + local OCR of on-screen text) so Claude reads videos without vision tokens.",
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": {
+    "vid2md": { "command": "vid2md-mcp" }
+  }
+}

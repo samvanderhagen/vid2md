@@ -1,0 +1,7 @@
+{
+  "name": "vid2md",
+  "owner": { "name": "vid2md" },
+  "plugins": [
+    { "name": "vid2md", "source": "./", "description": "Videos to compact Markdown: captions + local OCR, no vision tokens." }
+  ]
+}

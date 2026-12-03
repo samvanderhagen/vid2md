@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vid2md"
+version = "0.1.0"
+description = "Turn videos into compact Markdown for LLMs: captions + on-screen text (local OCR), no vision tokens."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "yt-dlp>=2025.1.1",
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0.0"]
+
+[project.scripts]
+vid2md = "vid2md.cli:main"
+vid2md-mcp = "vid2md.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vid2md"]
