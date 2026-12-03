@@ -20,6 +20,7 @@ async def video_to_markdown(
     lang: str | None = None,
     keep_frames_dir: str | None = None,
     description: bool = False,
+    cookies_from_browser: str | None = None,
 ) -> str:
     """Convert a video into compact Markdown WITHOUT spending vision tokens.
 
@@ -33,8 +34,11 @@ async def video_to_markdown(
         lang: preferred transcript language code, e.g. "en" or "pt".
         keep_frames_dir: save the unique keyframes here so you can view only the few you really need.
         description: include the video description.
+        cookies_from_browser: only if YouTube blocks requests ("confirm you're not a bot"):
+            reuse the user's browser login, e.g. "firefox" or "chrome". Ask the user first.
     """
-    opt = Options(frames=frames, lang=lang, keep_frames=keep_frames_dir, description=description)
+    opt = Options(frames=frames, lang=lang, keep_frames=keep_frames_dir, description=description,
+                  cookies_from_browser=cookies_from_browser)
     return await anyio.to_thread.run_sync(convert, source, opt)
 
 

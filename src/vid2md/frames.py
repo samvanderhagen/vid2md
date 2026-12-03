@@ -94,8 +94,17 @@ def on_screen_text(video: Path, workdir: Path, lang: str, scene: float = 0.3,
                    max_gap: float = 20.0, min_chars: int = 12) -> list[Shot]:
     shots: list[Shot] = []
     seen: list[str] = []
+    line_counts: dict[str, int] = {}
     for t, img in keyframes(video, workdir / "frames", scene, max_gap):
-        text = ocr(img, lang)
+        raw = ocr(img, lang)
+        # drop persistent UI chrome (menus, headers) already seen in 2+ earlier frames
+        lines = []
+        for ln in raw.splitlines():
+            k = _norm(ln)
+            if line_counts.get(k, 0) < 2:
+                lines.append(ln)
+            line_counts[k] = line_counts.get(k, 0) + 1
+        text = "\n".join(lines)
         n = _norm(text)
         if len(n) < min_chars:
             continue

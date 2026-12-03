@@ -57,6 +57,7 @@ vid2md lecture.mp4 --frames -o lecture.md                   # local file
 | `--keep-frames DIR` | Save the unique keyframes, so the model can look at only the 1–2 it really needs |
 | `--scene 0.3` / `--max-gap 20` | Keyframe sensitivity / sample at least every N seconds |
 | `--description` | Include the video description |
+| `--cookies-from-browser firefox` | Reuse your browser's YouTube login if YouTube says "confirm you're not a bot" (also `--cookies FILE`, or env `VID2MD_COOKIES_FROM_BROWSER`) |
 | `--no-whisper`, `--whisper-model small` | Control the local transcription fallback |
 
 ## Use with Claude Code

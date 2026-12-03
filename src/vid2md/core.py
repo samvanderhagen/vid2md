@@ -24,6 +24,8 @@ class Options:
     max_gap: float = 20.0           # also sample a frame at least every N seconds
     keep_frames: str | None = None  # copy de-duplicated keyframes here (so an LLM can view only the ones it needs)
     description: bool = False       # include the video description
+    cookies_from_browser: str | None = None  # e.g. "firefox": reuse browser login if YouTube blocks
+    cookies: str | None = None      # Netscape cookies.txt file
 
 
 def ts(sec: float) -> str:
@@ -41,12 +43,14 @@ def convert(source: str, opt: Options | None = None) -> str:
         captions: tuple[list[Cue], str] | None = None
 
         if src.is_url(source):
-            info = src.url_info(source)
+            auth = src.auth_opts(opt.cookies_from_browser, opt.cookies)
+            info = src.url_info(source, auth)
             meta = src.meta_from_info(info, source)
-            captions = src.url_captions(info, opt.lang)
+            captions = src.url_captions(info, opt.lang, auth)
             need_audio = captions is None and opt.whisper and src.whisper_available()
             if opt.frames or need_audio:
-                media = src.download_video(source, work, need_video=opt.frames, need_audio=need_audio)
+                media = src.download_video(source, work, need_video=opt.frames, need_audio=need_audio,
+                                           auth=auth)
         else:
             media = Path(source).expanduser().resolve()
             if not media.exists():
@@ -78,6 +82,10 @@ def convert(source: str, opt: Options | None = None) -> str:
                     dest.mkdir(parents=True, exist_ok=True)
                     for s in shots:
                         new = dest / f"{ts(s.t).replace(':', '-')}.jpg"
+                        i = 2
+                        while new.exists():
+                            new = dest / f"{ts(s.t).replace(':', '-')}_{i}.jpg"
+                            i += 1
                         shutil.copy(s.image, new)
                         s.image = new
                     keep = True

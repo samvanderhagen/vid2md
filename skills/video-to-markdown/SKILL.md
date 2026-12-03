@@ -33,3 +33,5 @@ Options: `-l pt` preferred transcript language, `--description` include descript
 - Output marks the transcript source (manual captions, auto captions, embedded subs or local Whisper).
   Auto captions and OCR can contain errors; say so when precision matters.
 - For long videos, write to a file with `-o` and read it in chunks instead of loading everything.
+- If YouTube blocks the request ("confirm you're not a bot" / 429), ask the user before retrying with
+  `--cookies-from-browser firefox` (or chrome/brave): it reads their browser's YouTube login.

@@ -23,13 +23,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-gap", type=float, default=20.0, help="sample a frame at least every N seconds")
     p.add_argument("--keep-frames", metavar="DIR", help="save the unique keyframes here")
     p.add_argument("--description", action="store_true", help="include the video description")
+    p.add_argument("--cookies-from-browser", metavar="BROWSER",
+                   help="reuse your browser's YouTube login if blocked (firefox, chrome, brave, firefox:PROFILE)")
+    p.add_argument("--cookies", metavar="FILE", help="Netscape cookies.txt file")
     a = p.parse_args(argv)
 
-    md = convert(a.source, Options(
-        frames=a.frames, lang=a.lang, ocr_lang=a.ocr_lang, whisper=not a.no_whisper,
-        whisper_model=a.whisper_model, paragraph_seconds=a.paragraph_seconds, scene=a.scene,
-        max_gap=a.max_gap, keep_frames=a.keep_frames, description=a.description,
-    ))
+    try:
+        md = convert(a.source, Options(
+            frames=a.frames, lang=a.lang, ocr_lang=a.ocr_lang, whisper=not a.no_whisper,
+            whisper_model=a.whisper_model, paragraph_seconds=a.paragraph_seconds, scene=a.scene,
+            max_gap=a.max_gap, keep_frames=a.keep_frames, description=a.description,
+            cookies_from_browser=a.cookies_from_browser, cookies=a.cookies,
+        ))
+    except Exception as e:
+        print(f"[vid2md] error: {e}", file=sys.stderr)
+        return 1
     if a.output:
         with open(a.output, "w", encoding="utf-8") as fh:
             fh.write(md)
